@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.clarkesp.files-double-doc",
+  "name": "Files Double Doc",
+  "version": "1.0.0",
+  "author": "clarkesp",
+  "license": "MIT",
+  "description": "One click in the bar opens two Files windows side by side, for moving files between folders.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Files Double Doc",
+    "description": "Opens two Files windows side by side.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

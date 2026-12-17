@@ -21,11 +21,21 @@ twice.
 | **What it does** | Opens two Folio windows, each on half the screen |
 | **Who it is for** | Omarchy users who move or copy files between folders |
 | **Needs** | Omarchy with Folio, its file manager |
-| **Built with** | One small Bash script |
+| **Built with** | A small Bash script, and QML for the bar button |
 | **Price** | Free. No account, no tracking, no paid version |
 | **License** | MIT |
 
 ## Install
+
+### Bar button (Omarchy plugin)
+
+```sh
+omarchy plugin add https://github.com/clarkesp/omarchy-double-doc.git --enable
+```
+
+A folder icon appears on the right of the bar.
+
+### App launcher entry (optional)
 
 ```bash
 git clone https://github.com/clarkesp/omarchy-double-doc.git
@@ -33,17 +43,19 @@ cd omarchy-double-doc
 ./install.sh
 ```
 
-It installs into your home folder only, with no `sudo`.
+It installs into your home folder only, with no `sudo`. You can use either
+one, or both.
 
 ## Use
 
-Open the app launcher (`Super + Alt + Space`), type `files double`, and press
-Enter.
+Click the folder icon in the bar. Or, with the launcher entry, open the app
+launcher (`Super + Alt + Space`), type `files double`, and press Enter.
 
 If the workspace you are on already has windows, it switches to an empty
 workspace first, so the two Files windows always get half the screen each.
 
-From a terminal you can also pick the folders:
+With the launcher entry installed, you can also pick the folders from a
+terminal:
 
 ```bash
 files-double-doc ~/Downloads ~/Documents
@@ -51,22 +63,32 @@ files-double-doc ~/Downloads ~/Documents
 
 ### Optional shortcut
 
-Add this to `~/.config/hypr/bindings.lua`, with any free key combination:
+With the launcher entry installed, add this to `~/.config/hypr/bindings.lua`, with any free key combination:
 
 ```lua
 o.bind("SUPER + ALT + D", "Files Double Doc", os.getenv("HOME") .. "/.local/bin/files-double-doc")
 ```
 
-## Uninstall
+## Remove
+
+The bar button:
+
+```sh
+omarchy plugin remove io.github.clarkesp.files-double-doc
+```
+
+The launcher entry, from the cloned folder:
 
 ```bash
 ./install.sh --remove
 ```
 
-## Requirements
+## Dependencies
 
-An Omarchy version that uses Folio as its file manager. Everything else it
-needs (Hyprland, uwsm, jq) ships with Omarchy.
+An Omarchy version with Folio as its file manager and plugin support in the
+bar. Everything it uses (Folio, Hyprland, uwsm, jq) ships with Omarchy, and it
+installs nothing else. It never uses the network or `sudo`, and it doesn't
+change your settings.
 
 ## More from Grmlin
 
