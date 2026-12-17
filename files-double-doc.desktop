@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Files Double Doc
+GenericName=Two File Manager Windows
+Comment=Open two Files windows side by side
+Keywords=files;folder;file manager;double;two;move;copy;folio;
+Exec=files-double-doc
+Icon=files-double-doc
+Terminal=false
+Categories=System;FileTools;

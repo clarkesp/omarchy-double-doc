@@ -1,0 +1,33 @@
+#!/bin/bash
+# Open two Files (Folio) windows side by side.
+# Usage: files-double-doc [LEFT_FOLDER] [RIGHT_FOLDER]   (both default to home)
+
+left=${1:-$HOME}
+right=${2:-$left}
+
+if ! command -v folio >/dev/null; then
+  notify-send "Files Double Doc" "Folio, the Omarchy file manager, is not installed." 2>/dev/null
+  echo "files-double-doc: folio is not installed" >&2
+  exit 1
+fi
+
+# Number of Folio windows on the current workspace.
+count() {
+  hyprctl clients -j | jq --argjson ws "$(hyprctl activeworkspace -j | jq .id)" \
+    '[.[] | select(.class == "folio" and .workspace.id == $ws)] | length'
+}
+
+# Two windows need the whole screen: if this workspace is in use, go to an empty one.
+if (($(hyprctl activeworkspace -j | jq .windows) > 0)); then
+  hyprctl dispatch 'hl.dsp.focus({ workspace = "empty" })' >/dev/null
+fi
+
+setsid uwsm-app -- folio "$left" >/dev/null 2>&1 &
+
+# Wait for the first window (up to 5 seconds) so the left folder lands on the left.
+for _ in {1..50}; do
+  (($(count) > 0)) && break
+  sleep 0.1
+done
+
+setsid uwsm-app -- folio "$right" >/dev/null 2>&1 &
