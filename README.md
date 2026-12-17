@@ -1,4 +1,4 @@
-<img src="files-double-doc.svg" width="96" alt="">
+<img src="files-double-doc.png" width="200" alt="">
 
 # Files Double Doc
 

@@ -5,7 +5,7 @@ cd "$(dirname "$(readlink -f "$0")")"
 
 bin=$HOME/.local/bin/files-double-doc
 app=$HOME/.local/share/applications/files-double-doc.desktop
-icon=$HOME/.local/share/icons/hicolor/scalable/apps/files-double-doc.svg
+icon=$HOME/.local/share/icons/hicolor/512x512/apps/files-double-doc.png
 
 if [[ $1 == --remove ]]; then
   rm -f "$bin" "$app" "$icon"
@@ -14,7 +14,7 @@ if [[ $1 == --remove ]]; then
 fi
 
 install -Dm755 bin/files-double-doc "$bin"
-install -Dm644 files-double-doc.svg "$icon"
+install -Dm644 files-double-doc.png "$icon"
 install -Dm644 files-double-doc.desktop "$app"
 # Use the full path so the launcher works even if ~/.local/bin is not on its PATH.
 sed -i "s|^Exec=.*|Exec=\"$bin\"|" "$app"
