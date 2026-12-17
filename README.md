@@ -14,6 +14,8 @@ Opens **two** Files windows side by side on [Omarchy](https://omarchy.org), so
 you can move files from one folder to another without opening the file manager
 twice.
 
+![Two Files windows side by side, opened from the folder icon in the bar](preview.png)
+
 ## Overview
 
 | | |
